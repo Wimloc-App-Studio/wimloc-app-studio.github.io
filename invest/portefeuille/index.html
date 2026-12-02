@@ -80,6 +80,9 @@
   .poubelle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--trait);background:transparent;color:var(--brun-doux);cursor:pointer}
   .poubelle:hover,.poubelle:focus-visible{color:var(--baisse);border-color:var(--baisse)}
   .poubelle svg{width:18px;height:18px}
+  .sync{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem}
+  .sync::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brun-doux);flex:none}
+  .sync.ok::before{background:var(--hausse)}.sync.err::before{background:var(--baisse)}.sync.encours::before{background:var(--ciel-fonce)}
   .estim{font-size:.85rem;color:var(--brun-doux);grid-column:1/-1;margin-top:-4px}
   @media (max-width:640px){#tab-mvt td:last-child{position:absolute;top:10px;right:12px}#tab-mvt tr{position:relative}}
   .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -218,11 +221,29 @@
     <p class="message" id="msg-mvt" style="grid-column:1/-1"></p>
   </form>
   </div>
-  <p class="note">Tes saisies sont enregistrées dans ce navigateur. Pour les retrouver sur un autre appareil, ou les rendre permanentes sur le site, utilise les boutons ci-dessous.</p>
+  <div class="sync" id="sync-etat"></div>
+  <details id="sync-reglage"><summary>Enregistrement sur GitHub</summary>
+    <p class="note">Pour que tes opérations soient enregistrées sur GitHub et visibles partout, l'appli a besoin d'une clé d'accès à ton dépôt, à créer une seule fois :</p>
+    <ol class="note" style="padding-left:20px;margin:6px 0 10px">
+      <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (connecté avec le compte du dépôt).</li>
+      <li>Nom : « Wimloc Invest ». Expiration : 1 an. Propriétaire : <b>Wimloc-App-Studio</b>.</li>
+      <li>« Repository access » : <b>Only select repositories</b>, puis <b>wimloc-app-studio.github.io</b>.</li>
+      <li>« Permissions » → « Repository permissions » → <b>Contents : Read and write</b>. Rien d'autre.</li>
+      <li>Clique sur « Generate token », copie la clé (elle commence par <code>github_pat_</code>) et colle-la ci-dessous.</li>
+    </ol>
+    <form class="saisie" id="form-sync" autocomplete="off">
+      <label style="grid-column:1/-1">Clé d'accès GitHub<input type="password" name="cle" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>
+      <div class="actions"><button class="bouton" type="submit">Vérifier et enregistrer</button><button class="bouton doux" type="button" id="btn-sync-oubli">Oublier la clé sur cet appareil</button></div>
+      <p class="message" id="msg-sync" style="grid-column:1/-1"></p>
+    </form>
+    <p class="note">La clé reste dans ce navigateur, sur cet appareil : fais l'opération une fois par appareil (même clé). Elle ne donne accès qu'aux fichiers de ce dépôt. Tu peux la révoquer à tout moment sur GitHub.</p>
+  </details>
+  <p class="note" id="note-local">Sans clé GitHub, tes saisies restent dans ce navigateur. Pour les retrouver sur un autre appareil, utilise les boutons ci-dessous.</p>
   <div class="actions">
     <button class="bouton doux" type="button" id="btn-export">Télécharger ma sauvegarde</button>
     <label class="bouton doux" style="display:inline-block">Importer une sauvegarde<input type="file" id="btn-import" accept=".json,application/json" hidden></label>
     <button class="bouton doux" type="button" id="btn-github">Fichier complet pour GitHub</button>
+    <button class="bouton" type="button" id="btn-envoyer" hidden></button>
   </div>
   <h3>Historique des mouvements</h3>
   <div class="defile"><table id="tab-mvt" class="cartes"></table></div>
@@ -562,13 +583,19 @@ function afficherMouvements(){
     mv.map(m => { const r = M.ventes[m.id]; return `<tr><td><b>${m.type==="achat"?"Achat":"Vente"}</b> · ${fdate(m.date)}</td><td data-l="Titre"><b>${esc(T[m.sym]?.nom||m.sym)}</b></td>
       <td data-l="Quantité">${nf(m.qte, m.qte%1?2:0)}</td><td data-l="Cours">${nf(m.prix, m.prix<10?3:2)} ${esc(T[m.sym]?.dev||"")}</td><td data-l="Montant">${eur(m.montant,2)}</td><td data-l="Plus-value réalisée" class="${cls(r)}">${r!=null?sgn(r,0," €"):""}</td>
       <td><button class="poubelle" data-suppr="${esc(m.id)}" type="button" title="Supprimer cette opération" aria-label="Supprimer : ${m.type} de ${esc(T[m.sym]?.nom||m.sym)} du ${fdate(m.date)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></td></tr>`; }).join("") + "</tbody>";
-  $("#tab-mvt").querySelectorAll("[data-suppr]").forEach(b => b.addEventListener("click", () => {
+  $("#tab-mvt").querySelectorAll("[data-suppr]").forEach(b => b.addEventListener("click", async () => {
     const m = mouvements().find(x => x.id === b.dataset.suppr); if (!m) return;
-    const q = `Supprimer ${m.type === "achat" ? "l'achat" : "la vente"} de ${nf(m.qte, m.qte%1?2:0)} ${T[m.sym]?.nom||m.sym} du ${fdate(m.date)} (${eur(m.montant,2)}) ?\n\nLe portefeuille, la performance et les dividendes seront recalculés.`;
+    const q = `Supprimer ${m.type === "achat" ? "l'achat" : "la vente"} de ${nf(m.qte, m.qte%1?2:0)} ${T[m.sym]?.nom||m.sym} du ${fdate(m.date)} (${eur(m.montant,2)}) ?\n\n${ghCle() && m.source !== "manuel" ? "La suppression sera enregistrée sur GitHub, pour tous tes appareils. " : ""}Le portefeuille, la performance et les dividendes seront recalculés.`;
     if (!confirm(q)) return;
-    if (m.source === "manuel") LOCAL.mouvements = LOCAL.mouvements.filter(x => x.id !== m.id);
-    else LOCAL.supprimes.push(m.id);
-    sauverLocal(); tout(); }));
+    if (m.source === "manuel"){ LOCAL.mouvements = LOCAL.mouvements.filter(x => x.id !== m.id); sauverLocal(); tout(); return; }
+    if (ghCle()){
+      etatSync("Suppression sur GitHub…", "encours"); b.disabled = true;
+      try { const c = cleMvt(m); await ghModifier(pf => { const i = pf.mouvements.findIndex(x => cleMvt(x) === c); if (i >= 0) pf.mouvements.splice(i, 1); },
+              `Portefeuille fictif : suppression ${m.type === "achat" ? "de l'achat" : "de la vente"} de ${m.qte} ${T[m.sym]?.nom||m.sym} (${m.date})`);
+            tout(); }
+      catch(e){ LOCAL.supprimes.push(m.id); sauverLocal(); tout(); etatSync("GitHub n'a pas répondu : la suppression est gardée sur cet appareil, tu pourras l'envoyer plus tard.", "err"); }
+    } else { LOCAL.supprimes.push(m.id); sauverLocal(); tout(); }
+  }));
   const nb = LOCAL.supprimes.length, rest = $("#btn-restaurer");
   rest.hidden = !nb; rest.textContent = `Restaurer ${nb > 1 ? `les ${nb} opérations supprimées` : "l'opération supprimée"}`;
   // liste des titres du formulaire
@@ -717,7 +744,76 @@ function afficherCarteDiv(){
   });
 }
 
-function tout(){ calculer(); afficherChiffres(); afficherEvolution(); afficherCarte(); afficherPositions(); afficherDividendes(); afficherCarteDiv(); afficherMouvements(); afficherReglages(); }
+function tout(){ calculer(); afficherChiffres(); afficherEvolution(); afficherCarte(); afficherPositions(); afficherDividendes(); afficherCarteDiv(); afficherMouvements(); afficherReglages(); majSync(); }
+
+/* ---------- enregistrement sur GitHub ---------- */
+const GH = {depot:"Wimloc-App-Studio/wimloc-app-studio.github.io", chemin:"invest/portefeuille/portefeuille.json", branche:"main", cleStock:"wimloc-invest-github-v1"};
+const ghCle = () => { try { return localStorage.getItem(GH.cleStock) || ""; } catch(e){ return ""; } };
+const b64enc = t => { const o = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < o.length; i += 0x8000) s += String.fromCharCode(...o.subarray(i, i+0x8000)); return btoa(s); };
+const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")), c => c.charCodeAt(0)));
+async function ghLire(cle = ghCle()){
+  const h = {Accept:"application/vnd.github+json"}; if (cle) h.Authorization = "Bearer " + cle;
+  const r = await fetch(`https://api.github.com/repos/${GH.depot}/contents/${GH.chemin}?ref=${GH.branche}&t=${Date.now()}`, {headers:h, cache:"no-store"});
+  if (!r.ok) throw Object.assign(new Error("lecture " + r.status), {status:r.status});
+  const j = await r.json(); return {pf: JSON.parse(b64dec(j.content)), sha: j.sha};
+}
+// Applique « modif » au fichier actuel de GitHub et l'enregistre (nouvel essai si quelqu'un a écrit entre-temps)
+async function ghModifier(modif, message){
+  const cle = ghCle(); if (!cle) throw new Error("pas de clé");
+  for (let essai = 0; essai < 3; essai++){
+    const {pf, sha} = await ghLire(cle);
+    modif(pf);
+    const r = await fetch(`https://api.github.com/repos/${GH.depot}/contents/${GH.chemin}`, {method:"PUT",
+      headers:{Accept:"application/vnd.github+json", Authorization:"Bearer " + cle, "Content-Type":"application/json"},
+      body: JSON.stringify({message, content: b64enc(JSON.stringify(pf, null, 1) + "\n"), sha, branch: GH.branche})});
+    if (r.ok){ PF = pf; return pf; }
+    if (r.status === 409 || r.status === 422) continue;
+    throw Object.assign(new Error("écriture " + r.status), {status:r.status});
+  }
+  throw new Error("conflit répété");
+}
+const sansId = ({id, ...m}) => ({...m, source:"historique"});
+function etatSync(texte, cls){
+  const e = $("#sync-etat"); e.className = "sync " + (cls||""); e.textContent = texte;
+}
+function majSync(){
+  const cle = ghCle(), nLoc = LOCAL.mouvements.length + LOCAL.supprimes.length + Object.keys(LOCAL.titres).length;
+  if (cle) etatSync("Enregistrement sur GitHub activé : tes opérations sont permanentes et visibles sur tous tes appareils.", "ok");
+  else etatSync("Enregistrement sur GitHub non activé sur cet appareil : ouvre « Enregistrement sur GitHub » ci-dessous.", "");
+  $("#note-local").hidden = !!cle && !nLoc;
+  const b = $("#btn-envoyer"); b.hidden = !(cle && nLoc);
+  b.textContent = `Envoyer sur GitHub mes ${LOCAL.mouvements.length} saisie${LOCAL.mouvements.length>1?"s":""} et suppressions locales`;
+}
+$("#form-sync").addEventListener("submit", async ev => {
+  ev.preventDefault(); const cle = ev.target.cle.value.trim(), msg = $("#msg-sync"); msg.className = "message";
+  if (!cle){ msg.textContent = "Colle la clé d'accès."; msg.classList.add("err"); return; }
+  msg.textContent = "Vérification…";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${GH.depot}`, {headers:{Accept:"application/vnd.github+json", Authorization:"Bearer " + cle}});
+    if (r.status === 401) throw new Error("Clé refusée par GitHub : vérifie qu'elle est complète et non expirée.");
+    if (!r.ok) throw new Error("Cette clé n'a pas accès au dépôt wimloc-app-studio.github.io.");
+    const j = await r.json();
+    if (j.permissions && !j.permissions.push) throw new Error("La clé peut lire le dépôt mais pas y écrire : coche « Contents : Read and write ».");
+    localStorage.setItem(GH.cleStock, cle); ev.target.cle.value = "";
+    msg.textContent = "Clé enregistrée sur cet appareil."; msg.classList.add("ok"); majSync();
+  } catch(e){ msg.textContent = e.message; msg.classList.add("err"); }
+});
+$("#btn-sync-oubli").addEventListener("click", () => { if (!confirm("Oublier la clé GitHub sur cet appareil ?")) return; try { localStorage.removeItem(GH.cleStock); } catch(e){} majSync(); $("#msg-sync").textContent = "Clé oubliée sur cet appareil."; });
+$("#btn-envoyer").addEventListener("click", async () => {
+  const b = $("#btn-envoyer"); b.disabled = true; etatSync("Envoi sur GitHub…", "encours");
+  try {
+    const loc = LOCAL.mouvements.map(sansId), nouv = {...LOCAL.titres}, supp = [...LOCAL.supprimes];
+    await ghModifier(pf => {
+      Object.entries(nouv).forEach(([k,v]) => { if (!pf.titres[k]) pf.titres[k] = v; });
+      pf.mouvements = pf.mouvements.filter(m => !supp.includes("h|" + cleMvt(m)));
+      const deja = new Set(pf.mouvements.map(cleMvt)); loc.forEach(m => { if (!deja.has(cleMvt(m))) pf.mouvements.push(m); });
+      pf.mouvements.sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    }, `Portefeuille fictif : ${loc.length} opération(s) ajoutée(s), ${supp.length} supprimée(s)`);
+    LOCAL.mouvements = []; LOCAL.titres = {}; LOCAL.supprimes = []; sauverLocal(); tout();
+    alert("Tes saisies sont maintenant enregistrées sur GitHub.");
+  } catch(e){ etatSync("L'envoi sur GitHub a échoué : " + e.message + ". Tes saisies restent sur cet appareil.", "err"); }
+  b.disabled = false;
+});
 
 /* ---------- saisie ---------- */
 // Frais de courtage typiques : 3 + 0,10 % (plafond 20, dans la devise du marché), change 0,5 % hors euro,
@@ -755,10 +851,10 @@ function majEstim(){
 ["qte","prix","type","montant"].forEach(n => $("#form-mvt")[n].addEventListener("input", () => { if (n === "prix") $("#form-mvt").prix.dataset.auto = ""; majEstim(); }));
 $("#btn-restaurer").addEventListener("click", () => { if (!confirm("Restaurer toutes les opérations supprimées ?")) return; LOCAL.supprimes = []; sauverLocal(); tout(); });
 $("#form-mvt").date.value = AUJ;
-$("#form-mvt").addEventListener("submit", ev => {
+$("#form-mvt").addEventListener("submit", async ev => {
   ev.preventDefault();
   const f = ev.target, msg = $("#msg-mvt"); msg.className = "message";
-  let sym = f.sym.value; const qte = +f.qte.value, date = f.date.value, type = f.type.value;
+  let sym = f.sym.value, NOUVEAU = null; const qte = +f.qte.value, date = f.date.value, type = f.type.value;
   let prix = +f.prix.value;
   if (!(prix > 0) && sym !== "__nouveau") prix = +(coursDefaut(sym, date) || 0);
   if (!(qte > 0) || !date){ msg.textContent = "Indique une date et une quantité."; msg.classList.add("err"); return; }
@@ -766,13 +862,31 @@ $("#form-mvt").addEventListener("submit", ev => {
   if (sym === "__nouveau"){
     const nsym = f.nsym.value.trim().toUpperCase(), nnom = f.nnom.value.trim();
     if (!nsym || !nnom){ msg.textContent = "Pour un nouveau titre, indique son nom et son symbole."; msg.classList.add("err"); return; }
-    sym = nsym; if (!titres()[sym]) LOCAL.titres[sym] = {nom:nnom, dev:f.ndev.value, pays:f.npays.value, secteur:f.nsecteur.value.trim()||"Autre", zone: {FR:"Zone euro",ES:"Zone euro",DE:"Zone euro",NL:"Zone euro",IE:"Zone euro",US:"Amérique du Nord",CA:"Amérique du Nord",GB:"Royaume-Uni",JP:"Asie"}[f.npays.value]||"Europe hors euro", freq:0};
+    sym = nsym; if (!titres()[sym]) NOUVEAU = {nom:nnom, dev:f.ndev.value, pays:f.npays.value, secteur:f.nsecteur.value.trim()||"Autre", zone: {FR:"Zone euro",ES:"Zone euro",DE:"Zone euro",NL:"Zone euro",IE:"Zone euro",US:"Amérique du Nord",CA:"Amérique du Nord",GB:"Royaume-Uni",JP:"Asie"}[f.npays.value]||"Europe hors euro", freq:0};
   }
   if (type === "vente"){ const dispo = positionsA(date)[sym] || 0; if (qte > dispo + 1e-9){ msg.textContent = `Tu n'as que ${nf(dispo,0)} actions à cette date.`; msg.classList.add("err"); return; } }
+  if (NOUVEAU) LOCAL.titres[sym] = NOUVEAU;
   const montant = f.montant.value ? +f.montant.value : frais(type, sym, qte, prix, date).montant;
-  LOCAL.mouvements.push({id:"m"+Date.now(), date, type, sym, qte, prix, montant, source:"manuel"});
-  sauverLocal(); tout();
-  msg.textContent = `${type === "achat" ? "Achat" : "Vente"} enregistré : ${nf(qte,0)} ${titres()[sym].nom} pour ${eur(montant,2)}.`; msg.classList.add("ok");
+  const mvt = {date, type, sym, qte, prix, montant, source:"historique"}, nomT = titres()[sym].nom, libelle = `${type === "achat" ? "Achat" : "Vente"} de ${nf(qte, qte%1?2:0)} ${nomT}`;
+  const bouton = f.querySelector('button[type="submit"]');
+  if (ghCle()){
+    bouton.disabled = true; msg.textContent = "Enregistrement sur GitHub…";
+    try {
+      const nt = NOUVEAU;
+      await ghModifier(pf => { if (nt && !pf.titres[sym]) pf.titres[sym] = nt; pf.mouvements.push(mvt); pf.mouvements.sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0); },
+        `Portefeuille fictif : ${type} de ${qte} ${nomT} (${date})`);
+      if (nt) delete LOCAL.titres[sym];
+      sauverLocal(); tout();
+      msg.textContent = `${libelle} pour ${eur(montant,2)} : enregistré sur GitHub, visible sur tous tes appareils.${nt ? " Les cours de ce nouveau titre arriveront d'ici quelques minutes." : ""}`; msg.classList.add("ok");
+    } catch(e){
+      LOCAL.mouvements.push({...mvt, id:"m"+Date.now(), source:"manuel"}); sauverLocal(); tout();
+      msg.textContent = `GitHub n'a pas répondu (${e.message}) : l'opération est gardée sur cet appareil, tu pourras l'envoyer plus tard.`; msg.classList.add("err");
+    }
+    bouton.disabled = false;
+  } else {
+    LOCAL.mouvements.push({...mvt, id:"m"+Date.now(), source:"manuel"}); sauverLocal(); tout();
+    msg.textContent = `${libelle} pour ${eur(montant,2)} : enregistré sur cet appareil seulement (enregistrement GitHub non activé).`; msg.classList.add("ok");
+  }
   f.qte.value = f.montant.value = ""; f.nsym.value = f.nnom.value = ""; f.sym.value = sym; majDevPrix(true);
 });
 
@@ -827,14 +941,20 @@ async function enDirect(){ // cours et changes du moment, directement depuis le 
   $("#maj").textContent = `Cours en direct, actualisés chaque minute · dernière mise à jour à ${new Date(direct).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})} (éventuellement différés de 15 min).`;
 }
 setInterval(enDirect, 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) enDirect(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ enDirect(); rechargerPF(); } });
+let dernierePF = Date.now();
+async function rechargerPF(){ // reprend les opérations faites depuis un autre appareil
+  if (!PF || Date.now() - dernierePF < 30000) return; dernierePF = Date.now();
+  try { const {pf} = await ghLire(); if (JSON.stringify(pf.mouvements) !== JSON.stringify(PF.mouvements) || Object.keys(pf.titres).length !== Object.keys(PF.titres).length){ PF = pf; tout(); } } catch(e){}
+}
 
 async function demarrer(){
   chargerLocal();
   try {
-    const [a, b] = await Promise.all([fetch("portefeuille.json", {cache:"no-store"}), fetch(RAW + "prices.json?t=" + Math.floor(Date.now()/60000), {cache:"no-store"})]);
-    if (!a.ok || !b.ok) throw new Error("http");
-    PF = await a.json(); PX = await b.json();
+    const [a, b] = await Promise.all([ghLire().then(x => x.pf).catch(() => fetch("portefeuille.json", {cache:"no-store"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })),
+                                      fetch(RAW + "prices.json?t=" + Math.floor(Date.now()/60000), {cache:"no-store"})]);
+    if (!b.ok) throw new Error("http");
+    PF = a; PX = await b.json();
     tout(); enDirect();
   } catch(e){ console.error(e); $("#maj").textContent = "Impossible de charger les données. Réessaie dans quelques minutes."; }
 }
