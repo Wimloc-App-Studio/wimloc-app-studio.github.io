@@ -729,7 +729,7 @@ function lignesHistorique(){
       divBrut: a.div.brut + a.div.actions, divNet: a.div.net_especes + a.div.actions, divEsp: a.div.net_especes, divAct: a.div.actions,
       retenues: a.div.origine + a.div.espagne, idx: {stoxx: ix("stoxx", a.annee), spx: ix("spx", a.annee), ndq: ix("ndq", a.annee)}, estime: !!a.estime, compo: a.positions_fin};
   });
-  // année en cours : relevé au 31/12 précédent, puis cours du jour
+  // année en cours : valeur au 31/12 précédent, puis cours du jour
   const der = L[L.length-1], an = +AUJ.slice(0,4);
   if (an > der.annee){
     const mv = mouvements().filter(m => m.date > `${an-1}-12-31`), flux = mv.map(m => [m.date, (m.type === "achat" ? 1 : -1) * m.montant]);
