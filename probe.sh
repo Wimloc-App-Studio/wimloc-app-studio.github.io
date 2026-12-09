@@ -1,23 +1,32 @@
 #!/bin/bash
 mkdir -p /tmp/o; cd /tmp/o
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-t(){ echo "=== $1"; curl -sS -L -m 25 -A "$UA" -H 'Accept: text/html,application/json' -o "$1.body" -w '%{http_code} %{size_download}\n' "$2"; }
-{
-t sa_acn "https://stockanalysis.com/stocks/acn/dividend/"
-t sa_tte "https://stockanalysis.com/quote/epa/TTE/dividend/"
-t sa_bhp "https://stockanalysis.com/quote/lon/BHP/dividend/"
-t nasdaq_acn "https://api.nasdaq.com/api/quote/ACN/dividends?assetclass=stocks"
-t yahoo_div "https://query2.finance.yahoo.com/v8/finance/chart/TTE.PA?range=3y&interval=1mo&events=div"
-t cnbc_div "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=ACN&requestMethod=extended&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
-t digrin "https://www.digrin.com/stocks/detail/TTE.PA/"
-} > out.txt 2>&1
-for f in *.body; do echo "--- $f"; python3 - "$f" <<'P'
-import sys,re
-t=open(sys.argv[1],errors='replace').read()
-for pat in [r'Dividend Growth[^<]{0,40}<[^>]*>[^<]{0,80}', r'"exDate":"[^"]+","[^}]{0,200}', r'ex_date[^,]{0,80}', r'"amount":"[^"]+"', r'divid[^"]{0,60}growth[^<]{0,80}']:
-    m=re.findall(pat,t,flags=re.I)[:4]
-    if m: print(pat[:20], m)
-print(t[:300].replace('\n',' '))
+python3 - <<'P'
+import json, urllib.request, urllib.parse, time, io, zipfile, csv
+UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36","Accept":"application/json,text/plain,*/*"}
+def get(u):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40) as r: return r.read()
+    except Exception as e: return ("ERR "+repr(e)).encode()
+out={}
+syms=["AXW-FR","DG-FR","VK-FR","GE","CLA-FR","VCT-FR","SHELL-NL","SFL","TTE-FR","BKNG",".STOXX50E",".SPX",".IXIC","QDT-FR","SW-FR","EQNR","SWK","LI-FR","CRI-FR","BGO-FR","VIRI-FR"]
+for s in syms:
+    for rng in ["ALL","5Y","10Y","MAX"]:
+        t=get("https://ts-api.cnbc.com/harmony/app/charts/"+rng+".json?symbol="+urllib.parse.quote(s,safe=""))
+        try:
+            bars=json.loads(t)["barData"]["priceBars"]
+            out[f"{s}|{rng}"]={"n":len(bars),"first":bars[0]["tradeTime"] if bars else None,"bars":[[b["tradeTime"][:8],b["close"]] for b in bars if b["tradeTime"][:6] in ("202012","202101","202102","202105","202106","202109","202112")]}
+        except Exception as e:
+            out[f"{s}|{rng}"]={"err":t[:150].decode("utf-8","replace")}
+        time.sleep(0.3)
+# stooq daily
+for s in ["ge.us","dg.fr","axw.fr"]:
+    out["stooq|"+s]=get(f"https://stooq.com/q/d/l/?s={s}&d1=20201228&d2=20210108&i=d")[:300].decode("utf-8","replace")
+z=get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip")
+try:
+    t=zipfile.ZipFile(io.BytesIO(z)).read("eurofxref-hist.csv").decode()
+    rows=[r for r in csv.DictReader(io.StringIO(t)) if r["Date"] in ("2020-12-31","2021-02-08","2021-02-10","2021-06-01","2021-09-28","2021-12-31")]
+    out["ecb"]=[{k:r[k] for k in ("Date","USD","GBP","DKK","NOK","CAD")} for r in rows]
+except Exception as e: out["ecb"]=repr(e)
+json.dump(out,open("out.json","w"),indent=0)
 P
-done >> out.txt
-rm -f *.body
