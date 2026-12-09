@@ -603,6 +603,24 @@
    "prix": 10.87,
    "montant": 1485.99,
    "source": "historique"
+  },
+  {
+   "date": "2026-11-19",
+   "type": "vente",
+   "sym": "CVX",
+   "qte": 7.0,
+   "prix": 207.2336,
+   "montant": 1309.93,
+   "source": "historique"
+  },
+  {
+   "date": "2026-11-24",
+   "type": "achat",
+   "sym": "ENB",
+   "qte": 20.0,
+   "prix": 45.37,
+   "montant": 837.61,
+   "source": "historique"
   }
  ],
  "fiscalite": {
