@@ -636,5 +636,1143 @@
    "NL": 15,
    "DE": 15
   }
+ },
+ "historique": {
+  "debut": "2020-12-31",
+  "positions_debut": [
+   {
+    "nom": "Vinci",
+    "qte": 61,
+    "valeur": 4962.96
+   },
+   {
+    "nom": "General Electric",
+    "qte": 500,
+    "valeur": 4457.99
+   },
+   {
+    "nom": "Axway Software",
+    "qte": 208,
+    "valeur": 5283.2,
+    "note": "estimé : prix de vente du 10/02/2021"
+   },
+   {
+    "nom": "Booking Holdings",
+    "qte": 2,
+    "valeur": 3630.14
+   },
+   {
+    "nom": "Shell",
+    "qte": 240,
+    "valeur": 3507.36
+   },
+   {
+    "nom": "TotalEnergies",
+    "qte": 70,
+    "valeur": 2471.0
+   },
+   {
+    "nom": "Claranova",
+    "qte": 400,
+    "valeur": 2228.0,
+    "note": "estimé : cours du 31/12/2021"
+   },
+   {
+    "nom": "Vicat",
+    "qte": 50,
+    "valeur": 1717.5
+   },
+   {
+    "nom": "SFL",
+    "qte": 170,
+    "valeur": 870.02
+   },
+   {
+    "nom": "Vallourec",
+    "qte": 12,
+    "valeur": 85.03
+   }
+  ],
+  "annees": [
+   {
+    "annee": 2021,
+    "v_debut": 29213.2,
+    "v_fin": 22522.54,
+    "achats": 5296.72,
+    "ventes": 16335.39,
+    "flux": [
+     [
+      "2021-02-08",
+      -5197.94
+     ],
+     [
+      "2021-02-10",
+      -5284.0
+     ],
+     [
+      "2021-04-26",
+      1283.48
+     ],
+     [
+      "2021-06-01",
+      -5783.93
+     ],
+     [
+      "2021-06-04",
+      1254.0
+     ],
+     [
+      "2021-09-16",
+      2759.24
+     ],
+     [
+      "2021-09-28",
+      -69.52
+     ]
+    ],
+    "operations": [
+     [
+      "2021-02-08",
+      -5197.94,
+      "Vente Vinci"
+     ],
+     [
+      "2021-02-10",
+      -5284.0,
+      "Vente Axway Software"
+     ],
+     [
+      "2021-04-26",
+      1283.48,
+      "Achat Sodexo"
+     ],
+     [
+      "2021-06-01",
+      -5783.93,
+      "Vente General Electric"
+     ],
+     [
+      "2021-06-04",
+      1254.0,
+      "Achat Quadient"
+     ],
+     [
+      "2021-09-16",
+      2759.24,
+      "Achat TotalEnergies"
+     ],
+     [
+      "2021-09-28",
+      -69.52,
+      "Vente Vallourec"
+     ]
+    ],
+    "div": {
+     "brut": 529.25,
+     "origine": 121.98,
+     "espagne": 80.21,
+     "actions": 99.91,
+     "net_especes": 327.06
+    },
+    "frais_garde": 0,
+    "positions_fin": [
+     {
+      "nom": "TotalEnergies",
+      "qte": 140,
+      "valeur": 6248.2
+     },
+     {
+      "nom": "Shell",
+      "qte": 242,
+      "valeur": 4673.02
+     },
+     {
+      "nom": "Booking Holdings",
+      "qte": 2,
+      "valeur": 4237.16
+     },
+     {
+      "nom": "Claranova",
+      "qte": 400,
+      "valeur": 2228.0
+     },
+     {
+      "nom": "Vicat",
+      "qte": 50,
+      "valeur": 1800.0
+     },
+     {
+      "nom": "SFL",
+      "qte": 170,
+      "valeur": 1223.26
+     },
+     {
+      "nom": "Sodexo",
+      "qte": 15,
+      "valeur": 1155.9
+     },
+     {
+      "nom": "Quadient",
+      "qte": 50,
+      "valeur": 957.0
+     }
+    ],
+    "estime": true
+   },
+   {
+    "annee": 2022,
+    "v_debut": 22522.54,
+    "v_fin": 30088.67,
+    "achats": 21195.74,
+    "ventes": 13451.28,
+    "flux": [
+     [
+      "2022-01-13",
+      2250.67
+     ],
+     [
+      "2022-02-23",
+      873.5
+     ],
+     [
+      "2022-03-14",
+      -2294.0
+     ],
+     [
+      "2022-07-18",
+      2110.74
+     ],
+     [
+      "2022-07-25",
+      1343.8
+     ],
+     [
+      "2022-08-11",
+      -1970.08
+     ],
+     [
+      "2022-08-11",
+      1753.6
+     ],
+     [
+      "2022-08-11",
+      -2044.8
+     ],
+     [
+      "2022-08-17",
+      1285.89
+     ],
+     [
+      "2022-09-07",
+      3881.77
+     ],
+     [
+      "2022-09-07",
+      -2367.7
+     ],
+     [
+      "2022-09-07",
+      -1490.8
+     ],
+     [
+      "2022-10-10",
+      2211.85
+     ],
+     [
+      "2022-10-10",
+      -2048.4
+     ],
+     [
+      "2022-10-17",
+      -1235.5
+     ],
+     [
+      "2022-11-02",
+      1181.09
+     ],
+     [
+      "2022-12-12",
+      1213.95
+     ],
+     [
+      "2022-12-12",
+      1367.89
+     ],
+     [
+      "2022-12-16",
+      1720.99
+     ]
+    ],
+    "operations": [
+     [
+      "2022-01-13",
+      2250.67,
+      "Achat Klépierre"
+     ],
+     [
+      "2022-02-23",
+      873.5,
+      "Achat Quadient"
+     ],
+     [
+      "2022-03-14",
+      -2294.0,
+      "Vente Klépierre"
+     ],
+     [
+      "2022-07-18",
+      2110.74,
+      "Achat Enbridge"
+     ],
+     [
+      "2022-07-25",
+      1343.8,
+      "Achat General Electric"
+     ],
+     [
+      "2022-08-11",
+      -1970.08,
+      "Vente Booking"
+     ],
+     [
+      "2022-08-11",
+      1753.6,
+      "Achat CGG"
+     ],
+     [
+      "2022-08-11",
+      -2044.8,
+      "Vente TotalEnergies"
+     ],
+     [
+      "2022-08-17",
+      1285.89,
+      "Achat Enbridge"
+     ],
+     [
+      "2022-09-07",
+      3881.77,
+      "Achat Chevron"
+     ],
+     [
+      "2022-09-07",
+      -2367.7,
+      "Vente Shell"
+     ],
+     [
+      "2022-09-07",
+      -1490.8,
+      "Vente TotalEnergies"
+     ],
+     [
+      "2022-10-10",
+      2211.85,
+      "Achat Equinor"
+     ],
+     [
+      "2022-10-10",
+      -2048.4,
+      "Vente TotalEnergies"
+     ],
+     [
+      "2022-10-17",
+      -1235.5,
+      "Vente Sodexo"
+     ],
+     [
+      "2022-11-02",
+      1181.09,
+      "Achat Stanley Black & Decker"
+     ],
+     [
+      "2022-12-12",
+      1213.95,
+      "Achat BHP"
+     ],
+     [
+      "2022-12-12",
+      1367.89,
+      "Achat Rio Tinto"
+     ],
+     [
+      "2022-12-16",
+      1720.99,
+      "Achat Alphabet A"
+     ]
+    ],
+    "div": {
+     "brut": 856.87,
+     "origine": 160.56,
+     "espagne": 132.25,
+     "actions": 156.61,
+     "net_especes": 564.06
+    },
+    "frais_garde": 0,
+    "positions_fin": [
+     {
+      "nom": "Shell",
+      "qte": 159,
+      "valeur": 4210.32
+     },
+     {
+      "nom": "Chevron",
+      "qte": 25,
+      "valeur": 4207.95
+     },
+     {
+      "nom": "Enbridge",
+      "qte": 80,
+      "valeur": 2932.06
+     },
+     {
+      "nom": "Equinor",
+      "qte": 60,
+      "valeur": 2014.25
+     },
+     {
+      "nom": "Booking Holdings",
+      "qte": 1,
+      "valeur": 1889.53
+     },
+     {
+      "nom": "TotalEnergies",
+      "qte": 30,
+      "valeur": 1759.5
+     },
+     {
+      "nom": "Alphabet A",
+      "qte": 20,
+      "valeur": 1654.49
+     },
+     {
+      "nom": "General Electric",
+      "qte": 20,
+      "valeur": 1570.86
+     },
+     {
+      "nom": "SFL",
+      "qte": 170,
+      "valeur": 1468.8
+     },
+     {
+      "nom": "Quadient",
+      "qte": 100,
+      "valeur": 1377.0
+     },
+     {
+      "nom": "Rio Tinto",
+      "qte": 20,
+      "valeur": 1307.45
+     },
+     {
+      "nom": "CGG",
+      "qte": 2000,
+      "valeur": 1209.2
+     },
+     {
+      "nom": "Vicat",
+      "qte": 50,
+      "valeur": 1172.5
+     },
+     {
+      "nom": "BHP",
+      "qte": 40,
+      "valeur": 1159.07
+     },
+     {
+      "nom": "Claranova",
+      "qte": 400,
+      "valeur": 1099.2
+     },
+     {
+      "nom": "Stanley Black & Decker",
+      "qte": 15,
+      "valeur": 1056.49
+     }
+    ]
+   },
+   {
+    "annee": 2023,
+    "v_debut": 30088.67,
+    "v_fin": 40380.8,
+    "achats": 7430.24,
+    "ventes": 2090.9,
+    "flux": [
+     [
+      "2023-07-10",
+      794.84
+     ],
+     [
+      "2023-07-24",
+      811.8
+     ],
+     [
+      "2023-07-24",
+      1470.6
+     ],
+     [
+      "2023-09-25",
+      1271.47
+     ],
+     [
+      "2023-09-25",
+      -579.62
+     ],
+     [
+      "2023-12-13",
+      789.49
+     ],
+     [
+      "2023-12-18",
+      -1511.28
+     ],
+     [
+      "2023-12-19",
+      2292.04
+     ]
+    ],
+    "operations": [
+     [
+      "2023-07-10",
+      794.84,
+      "Achat Medtronic"
+     ],
+     [
+      "2023-07-24",
+      811.8,
+      "Achat Medtronic"
+     ],
+     [
+      "2023-07-24",
+      1470.6,
+      "Achat Saint-Gobain"
+     ],
+     [
+      "2023-09-25",
+      1271.47,
+      "Achat Chargeurs"
+     ],
+     [
+      "2023-09-25",
+      -579.62,
+      "Vente Claranova"
+     ],
+     [
+      "2023-12-13",
+      789.49,
+      "Achat Chargeurs"
+     ],
+     [
+      "2023-12-18",
+      -1511.28,
+      "Vente Chargeurs"
+     ],
+     [
+      "2023-12-19",
+      2292.04,
+      "Achat Novo Nordisk"
+     ]
+    ],
+    "div": {
+     "brut": 1116.02,
+     "origine": 187.56,
+     "espagne": 176.21,
+     "actions": 186.61,
+     "net_especes": 752.25
+    },
+    "frais_garde": 82.28,
+    "positions_fin": [
+     {
+      "nom": "Shell",
+      "qte": 167,
+      "valeur": 4976.6
+     },
+     {
+      "nom": "Chevron",
+      "qte": 25,
+      "valeur": 3374.29
+     },
+     {
+      "nom": "Booking Holdings",
+      "qte": 1,
+      "valeur": 3210.23
+     },
+     {
+      "nom": "Enbridge",
+      "qte": 80,
+      "valeur": 2608.57
+     },
+     {
+      "nom": "Alphabet A",
+      "qte": 20,
+      "valeur": 2528.39
+     },
+     {
+      "nom": "Novo Nordisk",
+      "qte": 25,
+      "valeur": 2345.0
+     },
+     {
+      "nom": "General Electric",
+      "qte": 20,
+      "valeur": 2311.19
+     },
+     {
+      "nom": "Quadient",
+      "qte": 100,
+      "valeur": 1922.0
+     },
+     {
+      "nom": "TotalEnergies",
+      "qte": 30,
+      "valeur": 1848.0
+     },
+     {
+      "nom": "SFL",
+      "qte": 170,
+      "valeur": 1736.2
+     },
+     {
+      "nom": "Equinor",
+      "qte": 60,
+      "valeur": 1718.05
+     },
+     {
+      "nom": "Saint-Gobain",
+      "qte": 25,
+      "valeur": 1666.5
+     },
+     {
+      "nom": "Vicat",
+      "qte": 50,
+      "valeur": 1642.5
+     },
+     {
+      "nom": "Medtronic",
+      "qte": 20,
+      "valeur": 1491.62
+     },
+     {
+      "nom": "Chargeurs",
+      "qte": 120,
+      "valeur": 1401.6
+     },
+     {
+      "nom": "Rio Tinto",
+      "qte": 20,
+      "valeur": 1344.48
+     },
+     {
+      "nom": "Stanley Black & Decker",
+      "qte": 15,
+      "valeur": 1331.84
+     },
+     {
+      "nom": "BHP",
+      "qte": 40,
+      "valeur": 1237.92
+     },
+     {
+      "nom": "CGG",
+      "qte": 2000,
+      "valeur": 1196.0
+     },
+     {
+      "nom": "GE HealthCare",
+      "qte": 7,
+      "valeur": 489.82
+     }
+    ]
+   },
+   {
+    "annee": 2024,
+    "v_debut": 40380.8,
+    "v_fin": 53673.97,
+    "achats": 9687.3,
+    "ventes": 1665.33,
+    "flux": [
+     [
+      "2024-01-08",
+      1092.17
+     ],
+     [
+      "2024-01-08",
+      -1665.33
+     ],
+     [
+      "2024-02-02",
+      1549.53
+     ],
+     [
+      "2024-04-05",
+      834.76
+     ],
+     [
+      "2024-05-03",
+      385.45
+     ],
+     [
+      "2024-05-08",
+      1301.42
+     ],
+     [
+      "2024-05-13",
+      575.13
+     ],
+     [
+      "2024-10-03",
+      2057.56
+     ],
+     [
+      "2024-11-27",
+      1891.28
+     ]
+    ],
+    "operations": [
+     [
+      "2024-01-08",
+      1092.17,
+      "Achat SFL"
+     ],
+     [
+      "2024-01-08",
+      -1665.33,
+      "Vente Vicat"
+     ],
+     [
+      "2024-02-02",
+      1549.53,
+      "Achat Fortinet"
+     ],
+     [
+      "2024-04-05",
+      834.76,
+      "Achat Under Armour"
+     ],
+     [
+      "2024-05-03",
+      385.45,
+      "Achat SFL"
+     ],
+     [
+      "2024-05-08",
+      1301.42,
+      "Achat Rio Tinto"
+     ],
+     [
+      "2024-05-13",
+      575.13,
+      "Achat Under Armour"
+     ],
+     [
+      "2024-10-03",
+      2057.56,
+      "Achat Alibaba"
+     ],
+     [
+      "2024-11-27",
+      1891.28,
+      "Achat Sony"
+     ]
+    ],
+    "div": {
+     "brut": 1318.01,
+     "origine": 203.67,
+     "espagne": 211.48,
+     "actions": 269.68,
+     "net_especes": 902.86
+    },
+    "frais_garde": 0,
+    "positions_fin": [
+     {
+      "nom": "Shell",
+      "qte": 175,
+      "valeur": 5270.13
+     },
+     {
+      "nom": "Booking Holdings",
+      "qte": 1,
+      "valeur": 4782.6
+     },
+     {
+      "nom": "Alphabet A",
+      "qte": 20,
+      "valeur": 3644.4
+     },
+     {
+      "nom": "Chevron",
+      "qte": 25,
+      "valeur": 3487.26
+     },
+     {
+      "nom": "Enbridge",
+      "qte": 80,
+      "valeur": 3268.22
+     },
+     {
+      "nom": "GE Aerospace",
+      "qte": 20,
+      "valeur": 3211.43
+     },
+     {
+      "nom": "SFL",
+      "qte": 300,
+      "valeur": 2952.78
+     },
+     {
+      "nom": "Fortinet",
+      "qte": 25,
+      "valeur": 2273.66
+     },
+     {
+      "nom": "Rio Tinto",
+      "qte": 40,
+      "valeur": 2278.38
+     },
+     {
+      "nom": "Saint-Gobain",
+      "qte": 25,
+      "valeur": 2142.5
+     },
+     {
+      "nom": "Novo Nordisk",
+      "qte": 25,
+      "valeur": 2093.25
+     },
+     {
+      "nom": "Sony",
+      "qte": 100,
+      "valeur": 2037.34
+     },
+     {
+      "nom": "Quadient",
+      "qte": 100,
+      "valeur": 1876.0
+     },
+     {
+      "nom": "Under Armour",
+      "qte": 220,
+      "valeur": 1755.59
+     },
+     {
+      "nom": "Alibaba",
+      "qte": 20,
+      "valeur": 1632.38
+     },
+     {
+      "nom": "TotalEnergies",
+      "qte": 30,
+      "valeur": 1601.1
+     },
+     {
+      "nom": "GE Vernova",
+      "qte": 5,
+      "valeur": 1583.57
+     },
+     {
+      "nom": "Medtronic",
+      "qte": 20,
+      "valeur": 1538.04
+     },
+     {
+      "nom": "Equinor",
+      "qte": 60,
+      "valeur": 1367.66
+     },
+     {
+      "nom": "Chargeurs",
+      "qte": 120,
+      "valeur": 1185.6
+     },
+     {
+      "nom": "Stanley Black & Decker",
+      "qte": 15,
+      "valeur": 1159.16
+     },
+     {
+      "nom": "Viridien",
+      "qte": 20,
+      "valeur": 1017.4
+     },
+     {
+      "nom": "BHP",
+      "qte": 42,
+      "valeur": 988.73
+     },
+     {
+      "nom": "GE HealthCare",
+      "qte": 7,
+      "valeur": 526.79
+     }
+    ]
+   },
+   {
+    "annee": 2025,
+    "v_debut": 53673.97,
+    "v_fin": 62620.97,
+    "achats": 8895.52,
+    "ventes": 3761.16,
+    "flux": [
+     [
+      "2025-04-08",
+      1120.19
+     ],
+     [
+      "2025-08-21",
+      1718.11
+     ],
+     [
+      "2025-09-16",
+      -1601.39
+     ],
+     [
+      "2025-09-22",
+      2204.72
+     ],
+     [
+      "2025-10-28",
+      -917.98
+     ],
+     [
+      "2025-11-12",
+      1542.89
+     ],
+     [
+      "2025-11-12",
+      -1241.79
+     ],
+     [
+      "2025-12-15",
+      1157.61
+     ],
+     [
+      "2025-12-16",
+      1152.0
+     ]
+    ],
+    "operations": [
+     [
+      "2025-04-08",
+      1120.19,
+      "Achat Alphabet C"
+     ],
+     [
+      "2025-08-21",
+      1718.11,
+      "Achat Fortinet"
+     ],
+     [
+      "2025-09-16",
+      -1601.39,
+      "Vente Quadient"
+     ],
+     [
+      "2025-09-22",
+      2204.72,
+      "Achat PDD"
+     ],
+     [
+      "2025-10-28",
+      -917.98,
+      "Vente Stanley Black & Decker"
+     ],
+     [
+      "2025-11-12",
+      1542.89,
+      "Achat ASP Isotopes"
+     ],
+     [
+      "2025-11-12",
+      -1241.79,
+      "Vente Equinor"
+     ],
+     [
+      "2025-12-15",
+      1157.61,
+      "Achat Amazon"
+     ],
+     [
+      "2025-12-16",
+      1152.0,
+      "Achat Amazon"
+     ]
+    ],
+    "div": {
+     "brut": 1286.0,
+     "origine": 191.82,
+     "espagne": 207.41,
+     "actions": 265.08,
+     "net_especes": 886.77
+    },
+    "frais_garde": 60.0,
+    "positions_fin": [
+     {
+      "nom": "Shell",
+      "qte": 183,
+      "valeur": 5797.48
+     },
+     {
+      "nom": "GE Aerospace",
+      "qte": 20,
+      "valeur": 5178.07
+     },
+     {
+      "nom": "Alphabet A",
+      "qte": 20,
+      "valeur": 4925.78
+     },
+     {
+      "nom": "Booking Holdings",
+      "qte": 1,
+      "valeur": 4420.48
+     },
+     {
+      "nom": "Fortinet",
+      "qte": 50,
+      "valeur": 3560.53
+     },
+     {
+      "nom": "Enbridge",
+      "qte": 80,
+      "valeur": 3281.91
+     },
+     {
+      "nom": "Chevron",
+      "qte": 25,
+      "valeur": 3270.6
+     },
+     {
+      "nom": "Alibaba",
+      "qte": 20,
+      "valeur": 2794.44
+     },
+     {
+      "nom": "GE Vernova",
+      "qte": 5,
+      "valeur": 2618.45
+     },
+     {
+      "nom": "Rio Tinto",
+      "qte": 40,
+      "valeur": 2472.94
+     },
+     {
+      "nom": "Sony",
+      "qte": 100,
+      "valeur": 2410.83
+     },
+     {
+      "nom": "Amazon",
+      "qte": 12,
+      "valeur": 2359.79
+     },
+     {
+      "nom": "Saint-Gobain",
+      "qte": 25,
+      "valeur": 2157.94
+     },
+     {
+      "nom": "PDD",
+      "qte": 20,
+      "valeur": 2129.15
+     },
+     {
+      "nom": "SFL",
+      "qte": 300,
+      "valeur": 1981.89
+     },
+     {
+      "nom": "Alphabet C",
+      "qte": 8,
+      "valeur": 1975.41
+     },
+     {
+      "nom": "Viridien",
+      "qte": 20,
+      "valeur": 1804.08
+     },
+     {
+      "nom": "Medtronic",
+      "qte": 20,
+      "valeur": 1671.32
+     },
+     {
+      "nom": "TotalEnergies",
+      "qte": 30,
+      "valeur": 1633.45
+     },
+     {
+      "nom": "ASP Isotopes",
+      "qte": 200,
+      "valeur": 1357.28
+     },
+     {
+      "nom": "Chargeurs",
+      "qte": 120,
+      "valeur": 1209.85
+     },
+     {
+      "nom": "Novo Nordisk",
+      "qte": 25,
+      "valeur": 1098.58
+     },
+     {
+      "nom": "BHP",
+      "qte": 44,
+      "valeur": 1074.9
+     },
+     {
+      "nom": "Under Armour",
+      "qte": 220,
+      "valeur": 875.03
+     },
+     {
+      "nom": "GE HealthCare",
+      "qte": 7,
+      "valeur": 469.55
+     },
+     {
+      "nom": "Sony Financial",
+      "qte": 20,
+      "valeur": 91.24
+     }
+    ]
+   }
+  ],
+  "indices": {
+   "stoxx": {
+    "2020": 3552.64,
+    "2021": 4298.41,
+    "2022": 3793.62,
+    "2023": 4521.65,
+    "2024": 4895.98,
+    "2025": 5791.41
+   },
+   "spx": {
+    "2020": 3756.07,
+    "2021": 4766.18,
+    "2022": 3839.5,
+    "2023": 4769.83,
+    "2024": 5881.63,
+    "2025": 6845.5
+   },
+   "ndq": {
+    "2020": 12888.28,
+    "2021": 15644.97,
+    "2022": 10466.48,
+    "2023": 15011.35,
+    "2024": 19310.79,
+    "2025": 23241.99
+   },
+   "usd": {
+    "2020": 1.2271,
+    "2021": 1.1326,
+    "2022": 1.0666,
+    "2023": 1.105,
+    "2024": 1.0389,
+    "2025": 1.175
+   }
+  },
+  "note": "Valeurs au 31 décembre et mouvements de chaque année ; valeur au 31/12/2020 reconstituée avec les cours de clôture."
  }
 }

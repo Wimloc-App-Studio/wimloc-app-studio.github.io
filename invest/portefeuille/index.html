@@ -96,7 +96,8 @@
   .avert{font-size:.88rem;color:var(--brun-doux)}
   .taux-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .taux-grille label{font-size:.82rem;display:flex;flex-direction:column;gap:3px}
-  #tab-div,#tab-div-passe,#tab-mvt{font-size:.86rem}
+  #tab-div,#tab-div-passe,#tab-mvt,#tab-hist{font-size:.86rem}
+  #tab-hist th,#tab-hist td{padding:8px 7px}
   #tab-div th,#tab-div td,#tab-div-passe th,#tab-div-passe td{padding:8px 7px}
   .plus{align-self:flex-start}
   #tab-mvt th:nth-child(2),#tab-mvt td:nth-child(2){text-align:left}
@@ -155,6 +156,28 @@
   <h3>Performances</h3>
   <div class="defile"><table id="tab-perf" class="cartes"></table></div>
   <p class="note">Performance « pondérée par le temps » : l'argent ajouté ou retiré par les achats et les ventes ne la fausse pas, elle mesure ce qu'a rapporté chaque euro investi, y compris sur les titres vendus depuis (Fortinet, Medtronic…). Dividendes non inclus, comme pour les indices (indices de prix). Le S&P 500 et le Nasdaq sont convertis en euros au taux BCE de chaque jour, pour mesurer ce qu'aurait rapporté un euro placé sur ces indices, effet du dollar compris. Le calcul « lignes actuelles seulement » suppose que tu détenais tes titres d'aujourd'hui dès le début de la période : il ignore donc les gains déjà encaissés lors des ventes.</p>
+</div></section>
+
+<section class="bloc bande" id="historique"><div class="col">
+  <h2>Historique depuis 2020</h2>
+  <p>Reconstitué année par année : valeur des titres au 31 décembre, achats, ventes et dividendes de chaque année. L'année en cours est calculée chaque jour avec les cours.</p>
+  <div class="chiffres" id="chiffres-hist"></div>
+  <div class="carte">
+    <div class="outils"><h3>Valeur du portefeuille et argent investi</h3></div>
+    <div class="legende"><span>Valeur des titres au 31 décembre</span><span class="s2">Argent investi (net des ventes)</span></div>
+    <div class="graph" id="graph-hist"></div>
+  </div>
+  <h3>Année par année</h3>
+  <div class="defile"><table id="tab-hist" class="cartes"></table></div>
+  <div class="carte">
+    <div class="outils"><h3>Dividendes par année</h3><div class="legende"><span>Net perçu, y compris les dividendes reçus en actions</span><span style="opacity:.6">année en cours, estimé</span></div></div>
+    <div class="graph" id="graph-div-hist"></div>
+  </div>
+  <details><summary>Composition du portefeuille au 31 décembre</summary>
+    <div class="pilules" role="group" aria-label="Année" id="annee-compo" style="margin-bottom:10px"></div>
+    <div class="defile"><table id="tab-compo"></table></div>
+  </details>
+  <p class="note" id="note-hist"></p>
 </div></section>
 
 <section class="bloc bande" id="carte"><div class="col">
@@ -445,8 +468,8 @@ function graphLigne(el, pts, opt){ // pts: [{d, y1, y2?}]
   const X = i => g.l + i/(pts.length-1)*(W-g.l-g.r), Y = v => g.t + (hi-v)/(hi-lo)*(H-g.t-g.b);
   const pas = (() => { const r = (hi-lo)/4, p = Math.pow(10, Math.floor(Math.log10(r))); return [1,2,2.5,5,10].map(k=>k*p).find(k => k >= r); })();
   let axe = ""; for (let v = Math.ceil(lo/pas)*pas; v <= hi; v += pas) axe += `<line x1="${g.l}" x2="${W-g.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${g.l-8}" y="${Y(v)+4}" text-anchor="end">${opt.fy(v)}</text>`;
-  const nx = Math.min(W < 520 ? 3 : 6, pts.length); let ax = "";
-  for (let k = 0; k < nx; k++){ const i = Math.round(k*(pts.length-1)/(nx-1)); ax += `<text x="${X(i)}" y="${H-6}" text-anchor="${k===0?"start":k===nx-1?"end":"middle"}">${fdate(pts[i].d,{day:"numeric",month:"short"})}</text>`; }
+  const nx = Math.min(opt.nx || (W < 520 ? 3 : 6), pts.length); let ax = "";
+  for (let k = 0; k < nx; k++){ const i = Math.round(k*(pts.length-1)/(nx-1)); ax += `<text x="${X(i)}" y="${H-6}" text-anchor="${k===0?"start":k===nx-1?"end":"middle"}">${opt.fx ? opt.fx(pts[i]) : fdate(pts[i].d,{day:"numeric",month:"short"})}</text>`; }
   const ch = k => pts.map((p,i) => p[k]==null ? null : `${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).filter(Boolean).join(" ");
   const aire = opt.aire ? `<polygon class="a1" points="${X(0)},${H-g.b} ${ch("y1")} ${X(pts.length-1)},${H-g.b}"/>` : "";
   const l2 = [4,3,2].map(n => pts.some(p => p["y"+n] != null) ? `<polyline class="l${n}" points="${ch("y"+n)}"/>` : "").join("");
@@ -690,6 +713,80 @@ function afficherCarte(){
   });
 }
 
+/* ---------- historique depuis 2020 ---------- */
+function dietz(v0, v1, flux, debut, fin, extra = 0){ // performance « Modified Dietz » sur la période
+  const T = (jour(fin) - jour(debut)) / 864e5, F = flux.reduce((t,f)=>t+f[1],0);
+  const W = flux.reduce((t,[d,m]) => t + m * Math.max(0, (jour(fin) - jour(d)) / 864e5) / T, 0);
+  return (v1 - v0 - F + extra) / (v0 + W) * 100;
+}
+function lignesHistorique(){
+  const H = PF.historique; if (!H) return null;
+  const I = H.indices, ix = (k, y) => { const a = I[k][y-1], b = I[k][y]; if (!a || !b) return null; const fx = k === "stoxx" ? 1 : I.usd[y-1] / I.usd[y]; return (b/a*fx - 1) * 100; };
+  const L = H.annees.map(a => {
+    const r = dietz(a.v_debut, a.v_fin, a.flux, `${a.annee-1}-12-31`, `${a.annee}-12-31`);
+    const rt = dietz(a.v_debut, a.v_fin, a.flux, `${a.annee-1}-12-31`, `${a.annee}-12-31`, a.div.net_especes - a.frais_garde);
+    return {annee:a.annee, v0:a.v_debut, v1:a.v_fin, achats:a.achats, ventes:a.ventes, flux:a.flux, r, rt,
+      divBrut: a.div.brut + a.div.actions, divNet: a.div.net_especes + a.div.actions, divEsp: a.div.net_especes, divAct: a.div.actions,
+      retenues: a.div.origine + a.div.espagne, idx: {stoxx: ix("stoxx", a.annee), spx: ix("spx", a.annee), ndq: ix("ndq", a.annee)}, estime: !!a.estime, compo: a.positions_fin};
+  });
+  // année en cours : relevé au 31/12 précédent, puis cours du jour
+  const der = L[L.length-1], an = +AUJ.slice(0,4);
+  if (an > der.annee){
+    const mv = mouvements().filter(m => m.date > `${an-1}-12-31`), flux = mv.map(m => [m.date, (m.type === "achat" ? 1 : -1) * m.montant]);
+    const pr = perf(`${an-1}-12-31`), D = M.dividendes.filter(d => d.verse && d.paie >= `${an}-01-01`);
+    const net = D.reduce((t,d)=>t+d.net,0), brut = D.reduce((t,d)=>t+d.brut,0);
+    const v1 = M.total, r = pr.p ?? dietz(der.v1, v1, flux, `${an-1}-12-31`, AUJ);
+    const rt = r + dietz(der.v1, der.v1, [], `${an-1}-12-31`, AUJ, net);
+    L.push({annee:an, enCours:true, v0:der.v1, v1, achats: mv.filter(m=>m.type==="achat").reduce((t,m)=>t+m.montant,0), ventes: mv.filter(m=>m.type==="vente").reduce((t,m)=>t+m.montant,0),
+      flux, r, rt, divBrut:brut, divNet:net, divEsp:net, divAct:0, retenues: brut-net, idx: pr.b || {}, estimeDiv:true});
+  }
+  return L;
+}
+function afficherHistorique(){
+  const L = lignesHistorique(); const sec = $("#historique"); if (!L){ sec.hidden = true; return; } sec.hidden = false;
+  const H = PF.historique, v0 = H.annees[0].v_debut;
+  const cumul = (k) => (L.reduce((t,l) => t * (1 + l[k]/100), 1) - 1) * 100;
+  const ans = (jour(AUJ) - jour(H.debut)) / (365.25*864e5), annual = k => (Math.pow(1 + cumul(k)/100, 1/ans) - 1) * 100;
+  const fluxTot = L.reduce((t,l)=>t+l.flux.reduce((a,f)=>a+f[1],0),0), investi = v0 + fluxTot, divTot = L.reduce((t,l)=>t+l.divNet,0), divEspTot = L.reduce((t,l)=>t+l.divEsp,0);
+  const vNow = L[L.length-1].v1, gain = vNow - investi + divEspTot;
+  const cumIdx = k => (L.reduce((t,l) => t * (1 + (l.idx[k] ?? 0)/100), 1) - 1) * 100;
+  const tuile = (lib, val, sous, c="") => `<div class="chiffre"><span class="lib">${lib}</span><span class="val ${c}">${val}</span><span class="note">${sous}</span></div>`;
+  $("#chiffres-hist").innerHTML =
+    tuile("Performance depuis fin 2020", sgn(cumul("rt"),0), `dividendes compris · ${sgn(annual("rt"),1)} par an<br>hors dividendes : ${sgn(cumul("r"),0)}`, cls(cumul("rt"))) +
+    tuile("Gain total", sgn(gain,0," €"), `plus-values et dividendes nets, sur ${eur(investi)} investis`, cls(gain)) +
+    tuile("Dividendes perçus", eur(divTot), `nets, depuis 2021 · bruts : ${eur(L.reduce((t,l)=>t+l.divBrut,0))}`) +
+    tuile("Indices sur la même période", sgn(cumIdx("stoxx"),0), `Euro Stoxx 50 · S&P 500 : ${sgn(cumIdx("spx"),0)} · Nasdaq : ${sgn(cumIdx("ndq"),0)} (en €, hors dividendes)`);
+  // courbe : valeur au 31/12 et argent investi
+  let inv = v0; const pts = [{d:H.debut, y1:v0, y2:v0}];
+  L.forEach(l => { inv += l.flux.reduce((a,f)=>a+f[1],0); pts.push({d: l.enCours ? AUJ : `${l.annee}-12-31`, y1:l.v1, y2:inv}); });
+  graphLigne($("#graph-hist"), pts, {titre:"Valeur du portefeuille et argent investi depuis fin 2020", aire:true, fy: v => nf(v/1000,0)+" k€", nx: pts.length,
+    fx: p => p.d === AUJ ? "auj." : ($("#graph-hist").clientWidth < 520 ? "’" + p.d.slice(2,4) : "fin " + p.d.slice(0,4)),
+    bulle: p => `<b>${p.d === AUJ ? "Aujourd'hui" : fdate(p.d)}</b><br><i style="background:var(--s1)"></i>Valeur ${eur(p.y1)}<br><i style="background:var(--s2)"></i>Investi ${eur(p.y2)}<br>Écart ${sgn(p.y1-p.y2,0," €")}`});
+  // tableau
+  const fx = v => v == null ? "—" : sgn(v,1);
+  $("#tab-hist").innerHTML = `<thead><tr><th>Année</th><th>Valeur au 31/12</th><th>Apport net</th><th>Performance</th><th>Avec div.</th><th>Euro Stoxx 50</th><th>S&P 500 €</th><th>Nasdaq €</th><th>Div. nets</th></tr></thead><tbody>` +
+    [...L].reverse().map(l => `<tr><td><b>${l.annee}</b>${l.enCours ? "<small>en cours</small>" : l.estime ? "<small>départ estimé</small>" : ""}</td>
+      <td data-l="${l.enCours ? "Valeur aujourd'hui" : "Valeur au 31/12"}">${eur(l.v1)}</td><td data-l="Apport net" title="achats ${eur(l.achats)} · ventes ${eur(l.ventes)}"><div>${sgn(l.achats-l.ventes,0," €")}<small>+${nf(l.achats/1000,1)} k / −${nf(l.ventes/1000,1)} k</small></div></td>
+      <td data-l="Performance" class="${cls(l.r)}"><b>${fx(l.r)}</b></td><td data-l="Avec dividendes" class="${cls(l.rt)}">${fx(l.rt)}</td>
+      <td data-l="Euro Stoxx 50">${fx(l.idx.stoxx)}</td><td data-l="S&P 500 (€)">${fx(l.idx.spx)}</td><td data-l="Nasdaq (€)">${fx(l.idx.ndq)}</td>
+      <td data-l="Dividendes nets" title="brut ${eur(l.divBrut)}${l.divAct ? ` · dont ${eur(l.divAct)} en actions` : ""}"><div>${eur(l.divNet)}${l.estimeDiv ? "<small>estimé</small>" : ""}</div></td></tr>`).join("") +
+    `</tbody><tfoot><tr><td>Depuis fin 2020</td><td data-l="Valeur">${eur(vNow)}</td><td data-l="Apport net">${sgn(fluxTot,0," €")}</td>
+      <td data-l="Performance" class="${cls(cumul("r"))}">${sgn(cumul("r"),1)}</td><td data-l="Avec dividendes" class="${cls(cumul("rt"))}">${sgn(cumul("rt"),1)}</td>
+      <td data-l="Euro Stoxx 50">${sgn(cumIdx("stoxx"),1)}</td><td data-l="S&P 500 (€)">${sgn(cumIdx("spx"),1)}</td><td data-l="Nasdaq (€)">${sgn(cumIdx("ndq"),1)}</td><td data-l="Dividendes nets">${eur(divTot)}</td></tr></tfoot>`;
+  // dividendes par année
+  graphBarres($("#graph-div-hist"), L.map(l => ({lib: String(l.annee), v: l.divNet, passe: !!l.enCours,
+    detail: `<b>${l.annee}${l.enCours ? " (à ce jour, estimé)" : ""}</b><br>Brut ${eur(l.divBrut,0)}<br>Retenues ${eur(l.retenues,0)}<br>Net ${eur(l.divNet,0)}${l.divAct ? `<br>dont en actions ${eur(l.divAct,0)}` : ""}`})));
+  // composition au 31/12
+  const annees = H.annees.map(a => a.annee), sel = ui.compo || annees[annees.length-1];
+  $("#annee-compo").innerHTML = [2020, ...annees].map(a => `<button type="button" data-v="${a}" aria-pressed="${a === sel}">${a}</button>`).join("");
+  $("#annee-compo").querySelectorAll("button").forEach(b => b.onclick = () => { ui.compo = +b.dataset.v; afficherHistorique(); });
+  const C = sel === 2020 ? H.positions_debut : H.annees.find(a => a.annee === sel).positions_fin, tot = C.reduce((t,p)=>t+p.valeur,0);
+  $("#tab-compo").innerHTML = `<thead><tr><th>Titre au 31/12/${sel}</th><th>Quantité</th><th>Valeur</th><th>Poids</th></tr></thead><tbody>` +
+    [...C].sort((a,b)=>b.valeur-a.valeur).map(p => `<tr><td>${esc(p.nom)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</td><td>${nf(p.qte,0)}</td><td>${eur(p.valeur)}</td><td>${nf(p.valeur/tot*100,1)} %</td></tr>`).join("") +
+    `</tbody><tfoot><tr><td>Total</td><td></td><td>${eur(tot)}</td><td>100 %</td></tr></tfoot>`;
+  $("#note-hist").innerHTML = "Performance « Modified Dietz » : chaque année, le gain est rapporté au capital réellement investi pendant l'année, achats et ventes pondérés par leur date. « Avec dividendes » ajoute les dividendes nets reçus en espèces (ceux reçus en actions sont déjà dans la valeur des titres) et retire les droits de garde. La valeur au 31/12/2020 est reconstituée avec les cours de clôture de ce jour ; Axway et Claranova, faute de cours disponibles, sont estimés, ce qui rend 2021 approximative (± 2 points). Indices : variations de prix converties en euros au taux BCE, sans dividendes. Un petit fonds détenu à part (environ 400 €) n'est pas inclus.";
+}
+
 /* ---------- carte des dividendes ---------- */
 function croissanceDiv(sym){ // évolution du dividende par action sur un an, en %
   const p = PX.titres[sym] || {}, t = titres()[sym] || {}, f = t.freq || 0, d = p.divs || [];
@@ -744,7 +841,7 @@ function afficherCarteDiv(){
   });
 }
 
-function tout(){ calculer(); afficherChiffres(); afficherEvolution(); afficherCarte(); afficherPositions(); afficherDividendes(); afficherCarteDiv(); afficherMouvements(); afficherReglages(); majSync(); }
+function tout(){ calculer(); afficherChiffres(); afficherEvolution(); afficherCarte(); afficherPositions(); afficherDividendes(); afficherCarteDiv(); afficherHistorique(); afficherMouvements(); afficherReglages(); majSync(); }
 
 /* ---------- enregistrement sur GitHub ---------- */
 const GH = {depot:"Wimloc-App-Studio/wimloc-app-studio.github.io", chemin:"invest/portefeuille/portefeuille.json", branche:"main", cleStock:"wimloc-invest-github-v1"};
@@ -923,7 +1020,7 @@ function pilules(id, cle, apres){
     document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute("aria-pressed", x === b)); ui[cle] = b.dataset.v; apres(); }));
 }
 pilules("mode-evo","evoMode",afficherEvolution); pilules("periode-cc","cc",afficherCarte); pilules("periode-evo","evoPer",afficherEvolution); pilules("mode-rep","rep",afficherPositions);
-let tr; addEventListener("resize", () => { clearTimeout(tr); tr = setTimeout(() => { if (M.serie){ afficherEvolution(); afficherCarte(); afficherDividendes(); afficherCarteDiv(); } }, 200); });
+let tr; addEventListener("resize", () => { clearTimeout(tr); tr = setTimeout(() => { if (M.serie){ afficherEvolution(); afficherCarte(); afficherDividendes(); afficherCarteDiv(); afficherHistorique(); } }, 200); });
 
 const FX_CNBC = {USD:"EUR=", GBP:"EURGBP=", DKK:"EURDKK=", CAD:"EURCAD=", JPY:"EURJPY=", CHF:"EURCHF=", CNY:"EURCNY="};
 let direct = null;
@@ -937,7 +1034,7 @@ async function enDirect(){ // cours et changes du moment, directement depuis le 
   for (const [c, sym] of Object.entries(FX_CNBC)){ const x = q[sym]; if (x && PX.fx[c]) PX.fx[c].live = x.last; }
   if (!n) return;
   direct = Date.now(); PX.updated = new Date(direct).toISOString();
-  calculer(); afficherChiffres(); afficherEvolution(); afficherCarte(); afficherPositions(); afficherDividendes(); afficherCarteDiv();
+  calculer(); afficherChiffres(); afficherEvolution(); afficherCarte(); afficherPositions(); afficherDividendes(); afficherCarteDiv(); afficherHistorique();
   $("#maj").textContent = `Cours en direct, actualisés chaque minute · dernière mise à jour à ${new Date(direct).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})} (éventuellement différés de 15 min).`;
 }
 setInterval(enDirect, 60 * 1000);
