@@ -439,6 +439,14 @@
    "lag": 30,
    "yahoo": "GEHC",
    "sa": "stocks/gehc"
+  },
+  "STLAM": {
+   "nom": "Stellantis",
+   "dev": "EUR",
+   "pays": "FR",
+   "secteur": "Autre",
+   "zone": "Zone euro",
+   "freq": 0
   }
  },
  "mouvements": [
@@ -629,6 +637,15 @@
    "qte": 60,
    "prix": 23.13,
    "montant": 1383.41,
+   "source": "historique"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "achat",
+   "sym": "STLAM",
+   "qte": 750,
+   "prix": 2.5019,
+   "montant": 1888.81,
    "source": "historique"
   }
  ],
