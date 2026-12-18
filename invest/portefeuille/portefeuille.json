@@ -46,7 +46,7 @@
     "sym": "BGO-FR",
     "qte": 120,
     "cours": 7.6,
-    "valeur": 912.0
+    "valeur": 912
    },
    {
     "sym": "BHP-GB",
@@ -142,7 +142,7 @@
     "sym": "VIRI-FR",
     "qte": 20,
     "cours": 92.7,
-    "valeur": 1854.0
+    "valeur": 1854
    }
   ]
  },
@@ -249,7 +249,7 @@
    "lag": 3,
    "yahoo": "CAP.PA",
    "sa": "quote/epa/CAP",
-   "croissance_div": 0.0
+   "croissance_div": 0
   },
   "CVX": {
    "nom": "Chevron",
@@ -446,7 +446,7 @@
    "date": "2025-12-15",
    "type": "achat",
    "sym": "AMZN",
-   "qte": 6.0,
+   "qte": 6,
    "prix": 224.7898,
    "montant": 1157.61,
    "source": "historique"
@@ -455,16 +455,16 @@
    "date": "2025-12-16",
    "type": "achat",
    "sym": "AMZN",
-   "qte": 6.0,
-   "prix": 223.0,
-   "montant": 1152.0,
+   "qte": 6,
+   "prix": 223,
+   "montant": 1152,
    "source": "historique"
   },
   {
    "date": "2026-01-09",
    "type": "achat",
    "sym": "BHP-GB",
-   "qte": 56.0,
+   "qte": 56,
    "prix": 23.17,
    "montant": 1505.55,
    "source": "historique"
@@ -473,7 +473,7 @@
    "date": "2026-01-09",
    "type": "vente",
    "sym": "SHELL-NL",
-   "qte": 58.0,
+   "qte": 58,
    "prix": 30.21,
    "montant": 1747.43,
    "source": "historique"
@@ -482,7 +482,7 @@
    "date": "2026-02-18",
    "type": "achat",
    "sym": "DSY-FR",
-   "qte": 130.0,
+   "qte": 130,
    "prix": 16.945,
    "montant": 2216.86,
    "source": "historique"
@@ -491,7 +491,7 @@
    "date": "2026-02-18",
    "type": "vente",
    "sym": "GEHC",
-   "qte": 7.0,
+   "qte": 7,
    "prix": 81.46,
    "montant": 477.91,
    "source": "historique"
@@ -500,7 +500,7 @@
    "date": "2026-05-27",
    "type": "achat",
    "sym": "DSY-FR",
-   "qte": 80.0,
+   "qte": 80,
    "prix": 19.915,
    "montant": 1604.16,
    "source": "historique"
@@ -509,7 +509,7 @@
    "date": "2026-05-27",
    "type": "vente",
    "sym": "PDD",
-   "qte": 20.0,
+   "qte": 20,
    "prix": 88.6,
    "montant": 1514.37,
    "source": "historique"
@@ -518,7 +518,7 @@
    "date": "2026-07-02",
    "type": "achat",
    "sym": "CAP-FR",
-   "qte": 30.0,
+   "qte": 30,
    "prix": 91.34,
    "montant": 2756.9,
    "source": "historique"
@@ -527,7 +527,7 @@
    "date": "2026-07-02",
    "type": "achat",
    "sym": "ACN",
-   "qte": 20.0,
+   "qte": 20,
    "prix": 134.855,
    "montant": 2371.79,
    "source": "historique"
@@ -536,7 +536,7 @@
    "date": "2026-07-02",
    "type": "vente",
    "sym": "MDT",
-   "qte": 20.0,
+   "qte": 20,
    "prix": 80.236,
    "montant": 1390.1,
    "source": "historique"
@@ -545,7 +545,7 @@
    "date": "2026-07-02",
    "type": "vente",
    "sym": "UAA",
-   "qte": 220.0,
+   "qte": 220,
    "prix": 6.59,
    "montant": 1255.65,
    "source": "historique"
@@ -554,16 +554,16 @@
    "date": "2026-07-02",
    "type": "vente",
    "sym": "FTNT",
-   "qte": 50.0,
+   "qte": 50,
    "prix": 158.12,
-   "montant": 6859.0,
+   "montant": 6859,
    "source": "historique"
   },
   {
    "date": "2026-07-06",
    "type": "achat",
    "sym": "ACN",
-   "qte": 13.0,
+   "qte": 13,
    "prix": 135.19,
    "montant": 1550.24,
    "source": "historique"
@@ -572,8 +572,8 @@
    "date": "2026-09-09",
    "type": "achat",
    "sym": "AMZN",
-   "qte": 5.0,
-   "prix": 253.0,
+   "qte": 5,
+   "prix": 253,
    "montant": 1096.48,
    "source": "historique"
   },
@@ -581,7 +581,7 @@
    "date": "2026-09-23",
    "type": "achat",
    "sym": "ASPI",
-   "qte": 200.0,
+   "qte": 200,
    "prix": 3.12,
    "montant": 553.82,
    "source": "historique"
@@ -590,7 +590,7 @@
    "date": "2026-11-10",
    "type": "vente",
    "sym": "ACN",
-   "qte": 13.0,
+   "qte": 13,
    "prix": 253.87,
    "montant": 2938.95,
    "source": "historique"
@@ -599,7 +599,7 @@
    "date": "2026-11-12",
    "type": "achat",
    "sym": "SFL",
-   "qte": 150.0,
+   "qte": 150,
    "prix": 10.87,
    "montant": 1485.99,
    "source": "historique"
@@ -608,7 +608,7 @@
    "date": "2026-11-19",
    "type": "vente",
    "sym": "CVX",
-   "qte": 7.0,
+   "qte": 7,
    "prix": 207.2336,
    "montant": 1309.93,
    "source": "historique"
@@ -617,14 +617,23 @@
    "date": "2026-11-24",
    "type": "achat",
    "sym": "ENB",
-   "qte": 20.0,
+   "qte": 20,
    "prix": 45.37,
    "montant": 837.61,
+   "source": "historique"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "vente",
+   "sym": "DSY-FR",
+   "qte": 60,
+   "prix": 23.13,
+   "montant": 1383.41,
    "source": "historique"
   }
  ],
  "fiscalite": {
-  "espagne": 19.0,
+  "espagne": 19,
   "change": 0.5,
   "origine": {
    "US": 15,
@@ -687,12 +696,12 @@
    {
     "nom": "TotalEnergies",
     "qte": 70,
-    "valeur": 2471.0
+    "valeur": 2471
    },
    {
     "nom": "Claranova",
     "qte": 400,
-    "valeur": 2228.0,
+    "valeur": 2228,
     "note": "estimé : cours du 31/12/2021"
    },
    {
@@ -725,7 +734,7 @@
      ],
      [
       "2021-02-10",
-      -5284.0
+      -5284
      ],
      [
       "2021-04-26",
@@ -737,7 +746,7 @@
      ],
      [
       "2021-06-04",
-      1254.0
+      1254
      ],
      [
       "2021-09-16",
@@ -756,7 +765,7 @@
      ],
      [
       "2021-02-10",
-      -5284.0,
+      -5284,
       "Vente Axway Software"
      ],
      [
@@ -771,7 +780,7 @@
      ],
      [
       "2021-06-04",
-      1254.0,
+      1254,
       "Achat Quadient"
      ],
      [
@@ -812,12 +821,12 @@
      {
       "nom": "Claranova",
       "qte": 400,
-      "valeur": 2228.0
+      "valeur": 2228
      },
      {
       "nom": "Vicat",
       "qte": 50,
-      "valeur": 1800.0
+      "valeur": 1800
      },
      {
       "nom": "SFL",
@@ -832,7 +841,7 @@
      {
       "nom": "Quadient",
       "qte": 50,
-      "valeur": 957.0
+      "valeur": 957
      }
     ],
     "estime": true
@@ -854,7 +863,7 @@
      ],
      [
       "2022-03-14",
-      -2294.0
+      -2294
      ],
      [
       "2022-07-18",
@@ -934,7 +943,7 @@
      ],
      [
       "2022-03-14",
-      -2294.0,
+      -2294,
       "Vente Klépierre"
      ],
      [
@@ -1075,7 +1084,7 @@
      {
       "nom": "Quadient",
       "qte": 100,
-      "valeur": 1377.0
+      "valeur": 1377
      },
      {
       "nom": "Rio Tinto",
@@ -1228,7 +1237,7 @@
      {
       "nom": "Novo Nordisk",
       "qte": 25,
-      "valeur": 2345.0
+      "valeur": 2345
      },
      {
       "nom": "General Electric",
@@ -1238,12 +1247,12 @@
      {
       "nom": "Quadient",
       "qte": 100,
-      "valeur": 1922.0
+      "valeur": 1922
      },
      {
       "nom": "TotalEnergies",
       "qte": 30,
-      "valeur": 1848.0
+      "valeur": 1848
      },
      {
       "nom": "SFL",
@@ -1293,7 +1302,7 @@
      {
       "nom": "CGG",
       "qte": 2000,
-      "valeur": 1196.0
+      "valeur": 1196
      },
      {
       "nom": "GE HealthCare",
@@ -1465,7 +1474,7 @@
      {
       "nom": "Quadient",
       "qte": 100,
-      "valeur": 1876.0
+      "valeur": 1876
      },
      {
       "nom": "Under Armour",
@@ -1565,7 +1574,7 @@
      ],
      [
       "2025-12-16",
-      1152.0
+      1152
      ]
     ],
     "operations": [
@@ -1611,18 +1620,18 @@
      ],
      [
       "2025-12-16",
-      1152.0,
+      1152,
       "Achat Amazon"
      ]
     ],
     "div": {
-     "brut": 1286.0,
+     "brut": 1286,
      "origine": 191.82,
      "espagne": 207.41,
      "actions": 265.08,
      "net_especes": 886.77
     },
-    "frais_garde": 60.0,
+    "frais_garde": 60,
     "positions_fin": [
      {
       "nom": "Shell",
