@@ -622,15 +622,6 @@
    "source": "historique"
   },
   {
-   "date": "2026-11-19",
-   "type": "vente",
-   "sym": "CVX",
-   "qte": 7,
-   "prix": 206.73,
-   "montant": 1308.03,
-   "source": "historique"
-  },
-  {
    "date": "2026-11-24",
    "type": "achat",
    "sym": "ENB",
