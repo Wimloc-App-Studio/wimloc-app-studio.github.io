@@ -622,6 +622,15 @@
    "source": "historique"
   },
   {
+   "date": "2026-11-19",
+   "type": "vente",
+   "sym": "CVX",
+   "qte": 7,
+   "prix": 206.73,
+   "montant": 1308.03,
+   "source": "historique"
+  },
+  {
    "date": "2026-11-24",
    "type": "achat",
    "sym": "ENB",
@@ -646,6 +655,15 @@
    "qte": 750,
    "prix": 2.5019,
    "montant": 1888.81,
+   "source": "historique"
+  },
+  {
+   "date": "2026-12-24",
+   "type": "vente",
+   "sym": "GE",
+   "qte": 10,
+   "prix": 357.23,
+   "montant": 3313.6,
    "source": "historique"
   }
  ],
